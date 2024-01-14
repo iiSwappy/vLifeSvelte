@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { setTicket, useCookie, users, user, tickets } from '$lib/stores';
+	import { setTicket, useCookie, users, user, tickets } from 'stores';
 	import 'animate.css';
 	import moment from 'moment';
 	import { writable, type Writable } from 'svelte/store';

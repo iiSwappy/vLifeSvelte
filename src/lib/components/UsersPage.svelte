@@ -8,7 +8,7 @@
 		user,
 		users,
 		usersOnline
-	} from '../lib/stores';
+	} from 'stores';
 	import { writable, type Writable } from 'svelte/store';
 	import tippy from 'tippy.js';
 	import { goto } from '$app/navigation';

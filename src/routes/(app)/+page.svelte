@@ -1,5 +1,5 @@
 <script lang="ts">
-    import {users,news,uptime,onlinelast7days,averagePlaytime,usersOnline, timeline, setCachedData, setIsLoggedIn, setUsers, setUser } from "../../lib/stores"
+    import {users,news,uptime,onlinelast7days,averagePlaytime,usersOnline, timeline, setCachedData, setIsLoggedIn, setUsers, setUser } from "stores"
 	import type { PageData } from "./$types";
     import { onMount } from "svelte";
     import { writable, type Writable } from "svelte/store";
@@ -38,7 +38,7 @@
                     <span class=" font-inter font-semibold tracking-wider text-white ">{ $news }</span>
                 </div>
                 <div class="col-span-1 w-full bottom-0 justify-center text-center items-center">
-                    <img src="../../src/assets/images/breaking-news.png"
+                    <img src="/images/breaking-news.png"
                         class="h-24 lg:h-32  animate-bounce transition ease-in-out mt-0 bottom-0 mx-auto justify-center items-center text-center"
                         alt="News">
                 </div>
@@ -48,7 +48,7 @@
                 <div class=" row-span-2 mx-auto justify-center text-center items-center ">
                     <div class="rounded-full p-4 duration-300 bg-transparent dark:bg-transparent" style="transform: translate3d(0,0,0) !important;"
                        >
-                        <img src="../../src/assets/images/database.png" class="h-12 antialiased" alt="">
+                        <img src="/images/database.png" class="h-12 antialiased" alt="">
                     </div>
                 </div>
                 <div class="col-span-2 h-full pt-5 justify-start text-left items-center">
@@ -63,7 +63,7 @@
                 <div class=" row-span-2 mx-auto justify-center text-center items-center ">
                     <div class="rounded-full p-4 bg-transparent dark:bg-transparent"
                         >
-                        <img src="../../src/assets/images/average.png" class="h-12" alt="">
+                        <img src="/images/average.png" class="h-12" alt="">
                     </div>
                 </div>
                 <div class="col-span-2 h-full pt-5 justify-start text-left items-center">
@@ -78,7 +78,7 @@
                 <div class=" row-span-2 mx-auto justify-center text-center items-center ">
                     <div class=" rounded-full p-4 bg-transparent dark:bg-transparent"
                         >
-                        <img src="../../src/assets/images/queue.png" class="h-12" alt="">
+                        <img src="/images/queue.png" class="h-12" alt="">
                     </div>
                 </div>
                 <div class="col-span-2 h-full pt-5 justify-start text-left items-center">
@@ -93,7 +93,7 @@
                 <div class=" row-span-2 mx-auto justify-center text-center items-center ">
                     <div class="  rounded-full p-4 bg-transparent dark:bg-transparent"
                         >
-                        <img src="../../src/assets/images/group.png" class="h-12" alt="">
+                        <img src="/images/group.png" class="h-12" alt="">
                     </div>
                 </div>
                 <div class="col-span-2 h-full pt-5 justify-start text-left items-center">
@@ -123,7 +123,7 @@
                 <div class=" row-span-2 mx-auto justify-center text-center items-center ">
                     <div class=" rounded-full p-4 bg-transparent dark:bg-transparent"
                         >
-                        <img src="../../src/assets/images/team.png" class="h-12" alt="">
+                        <img src="/images/team.png" class="h-12" alt="">
                     </div>
                 </div>
                 <div class="col-span-2 h-full pt-5 justify-start text-left items-center">

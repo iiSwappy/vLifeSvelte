@@ -1,5 +1,5 @@
 import { jwtDecode } from 'jwt-decode';
-import {useApi } from '../../lib/stores';
+import {useApi } from 'stores';
 import { redirect } from '@sveltejs/kit';
 
 export const load = (async ({ cookies }) => {

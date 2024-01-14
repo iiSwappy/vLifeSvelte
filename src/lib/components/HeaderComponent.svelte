@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { page } from '$app/stores';
-	import { darkmode, languages, selectedLanguage, selectLanguage, setIsLoggedIn, useApi, useCookie, user } from '@/lib/stores';
+	import { darkmode, languages, selectedLanguage, selectLanguage, setIsLoggedIn, useApi, useCookie, user } from 'stores';
 	import { onDestroy, onMount } from 'svelte';
 //   import {initFlowbite} from 'flowbite';
   let languageData: App.LanguagesType[] = [];
@@ -107,7 +107,7 @@
 					</svg>
 				</button>
 				<a href="/" class="flex ml-2 md:mr-24">
-					<img src="../../src/assets/images/favicon.png" class="h-10 mr-3" alt="FlowBite Logo" />
+					<img src="/images/favicon.png" class="h-10 mr-3" alt="FlowBite Logo" />
 					<span
 						class="self-center text-xl font-semibold sm:text-2xl whitespace-nowrap dark:text-white"
 						>vLife.gg</span

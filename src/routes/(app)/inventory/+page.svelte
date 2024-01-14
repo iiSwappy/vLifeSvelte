@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { writable, type Writable } from 'svelte/store';
 	import type { PageData } from './$types';
-    import { Button } from "$lib/components/ui/button";
+    import { Button } from "components/ui/button";
     let id: Writable<string> = writable('');
     let name: Writable<string> = writable('');
     let weight: Writable<string> = writable('');
@@ -12,6 +12,9 @@
     let event: Writable<string> = writable('');
     let usable: Writable<boolean> = writable(false);
     let misc: Writable<object> = writable({});
+	let key: Writable<string> = writable('');
+	let value: Writable<string | number> = writable(null);
+	let valuetype: Writable<string> = writable('');
 	const clear = () => {
 		id.set('');
 		name.set('');
@@ -24,8 +27,22 @@
 		usable.set(false);
 		misc.set({});
 	};
+	const addMisc = () => {
+		misc.update((caca) => {
+			if ($valuetype === 'number') {
+				$value = Number($value);
+			} else {
+				$value = String($value);
+			}
+			valuetype.set('')
+			return {
+				...caca,
+				[$key]: $value,
+			};
+		});
+	};
 	const submit = () => {
-		fetch('http://localhost:3000/createItem', {
+		fetch('http://178.33.106.202:3000/createItem', {
 			method: 'POST',
 			headers: {
 				'Content-Type': 'application/json',
@@ -45,7 +62,7 @@
 		})
 	}
 	const deleteItem = () => {
-		fetch('http://localhost:3000/deleteItem', {
+		fetch('http://178.33.106.202:3000/deleteItem', {
 			method: 'DELETE',
 			headers: {
 				'Content-Type': 'application/json',
@@ -118,13 +135,39 @@
                 </div>
                 <div class="mx-auto">
                     <span>Misc-ul itemului "weapon": "WEAPON_PISTOL", "ammo": 100 </span>
-                    <input
+					<div class="grid grid-cols-2 justify-center  text-center mx-auto">
+						<input
+						type="text"
+						bind:value={$key}
+						id="table-search"
+						class="block p-2 mx-auto text-sm text-gray-900 border border-gray-300 rounded-lg w-40 bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+						placeholder="Key"
+					/><input
 					type="text"
-					bind:value={$misc}
+					bind:value={$value}
 					id="table-search"
-					class="block p-2 mx-auto text-sm text-gray-900 border border-gray-300 rounded-lg w-80 bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-					placeholder="Misc"
+					class="block p-2 mx-auto text-sm text-gray-900 border border-gray-300 rounded-lg w-40 bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+					placeholder="Value"
 				/>
+					</div>
+					<div class="mx-auto grid grid-cols-1 mt-2">
+						<div>
+							<select
+						bind:value={$valuetype}
+						id="table-search"
+						class="block p-2 mx-auto text-sm text-gray-900 border border-gray-300 rounded-lg w-96 bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+						placeholder="Value type (string or number)"
+					>
+					<option value={'number'}>Number</option>
+					<option value={'string'}>String</option>
+				</select>
+						</div>
+					</div>
+					<div class="mx-auto grid grid-cols-1 mt-2">
+			<Button class="mx-auto justify-center text-center" on:click={() => addMisc()}>Add misc</Button>
+
+					</div>
+
                 </div>
             </div>
 			<div class=" grid grid-cols-2 mt-10">

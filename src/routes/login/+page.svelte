@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { goto } from "$app/navigation";
 	import { writable, type Writable } from "svelte/store";
-	import { bankHistory, getBankHistory, getChartData, setCachedData, setCookie, setIsLoggedIn, setUser, setUsers, useApi } from "../../lib/stores";
+	import { bankHistory, getBankHistory, getChartData, setCachedData, setCookie, setIsLoggedIn, setUser, setUsers, useApi } from "stores";
 	import { jwtDecode } from "jwt-decode";
   import "../../app.css";
 	import type { PageData } from "./$types";
@@ -101,7 +101,7 @@
 <div class="p-0 m-0 border-0 h-full overflow-hidden w-full" style="background-color: rgb(23 23 23/1);">
     <div class="flex items-center justify-center w-[100vw] h-[100vh] relative bg-black">
       <div class="centeredcontent">
-        <img src="../../src/assets/images/favicon.png" loading="lazy" decoding="async" class="cursor-pointer h-10"
+        <img src="/images/favicon.png" loading="lazy" decoding="async" class="cursor-pointer h-10"
           style="color:transparent" alt="">
       </div>
       <div class="flex flex-col items-center justify-center">

@@ -1,9 +1,9 @@
 <script lang="ts">
 	import '../../app.css';
 	import "../../app.pcss";
-	import SidebarComponent from '../../lib/components/SidebarComponent.svelte';
-	import HeaderComponent from '../../lib/components/HeaderComponent.svelte';
-	import FooterComponent from '../../lib/components/FooterComponent.svelte';
+	import SidebarComponent from 'components/SidebarComponent.svelte';
+	import HeaderComponent from 'components/HeaderComponent.svelte';
+	import FooterComponent from 'components/FooterComponent.svelte';
 	import {
 		clearNotification,
 		darkmode,
@@ -12,7 +12,7 @@
 		setIsLoggedIn,
 		setUser,
 		setUsers,
-	} from '../../lib/stores';
+	} from 'stores';
 	import { onMount } from 'svelte';
 	import type { PageData } from './$types';
 	import { writable, type Writable } from 'svelte/store';
@@ -101,7 +101,7 @@
 </div>
 
 <style>
-	@import url(../../assets/css/loading.css);
+	@import url(/css/loading.css);
 	@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
 	.page-enter-active,
 	.page-leave-active {

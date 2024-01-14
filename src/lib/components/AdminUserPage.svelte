@@ -197,7 +197,7 @@
     </div>
 </div>
 <script lang="ts">
-	import { getData, useCookie, users,user, ranks, setRankPlatformUser, sendnotify, usersOnline, platformUsers } from "$lib/stores";
+	import { getData, useCookie, users,user, ranks, setRankPlatformUser, sendnotify, usersOnline, platformUsers } from "stores";
 	import { get,writable, type Writable } from "svelte/store";
 
     let cookie = useCookie('authCookie');

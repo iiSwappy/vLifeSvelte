@@ -1,12 +1,7 @@
 {
 	"extends": "./.svelte-kit/tsconfig.json",
 	"compilerOptions": {
-		"paths": {
-			"$lib": ["./src/lib"],
-      "$lib/*": ["./src/lib/*"],
-	  "$components": ["./src/lib/components"],
-	  "$components/*": ["./src/lib/components/*"],
-		},
+		"paths": {},
 		"allowJs": true,
 		"checkJs": true,
 		"esModuleInterop": true,

@@ -1,6 +1,6 @@
 <script lang="ts">
 import {registerables,Chart} from 'chart.js/auto';
-	import { graphDays } from '../lib/stores';
+	import { graphDays } from 'stores';
 Chart.register(...registerables);
 $: myChart = (()=>{
     return {

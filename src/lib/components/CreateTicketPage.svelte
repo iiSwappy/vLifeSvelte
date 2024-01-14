@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { createTicket, useCookie, user } from '$lib/stores';
+	import { createTicket, useCookie, user } from 'stores';
 	import { writable, type Writable } from 'svelte/store';
 	const formTarget: Writable<App.TicketType> = writable({
 		title: '',

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { user } from "@/lib/stores";
+	import { user } from "stores";
 
  let stateopen: boolean = false;
  const toggleDropdown = (): void => {

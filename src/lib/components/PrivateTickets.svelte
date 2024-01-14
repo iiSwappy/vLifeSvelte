@@ -174,7 +174,7 @@
     import 'animate.css';
     import moment from 'moment';
     import { writable, type Writable } from 'svelte/store';
-    import {setTicket, tickets, users} from '$lib/stores';
+    import {setTicket, tickets, users} from 'stores';
     const paginatedData: any = writable([]);
     const formatDate = (date: Date) => {return moment(date).startOf('hour').fromNow();};
 
