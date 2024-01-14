@@ -42,7 +42,7 @@
 		});
 	};
 	const submit = () => {
-		fetch('http://178.33.106.202:3000/createItem', {
+		fetch('https://178.33.106.202:3000/createItem', {
 			method: 'POST',
 			headers: {
 				'Content-Type': 'application/json',
@@ -62,7 +62,7 @@
 		})
 	}
 	const deleteItem = () => {
-		fetch('http://178.33.106.202:3000/deleteItem', {
+		fetch('https://178.33.106.202:3000/deleteItem', {
 			method: 'DELETE',
 			headers: {
 				'Content-Type': 'application/json',
