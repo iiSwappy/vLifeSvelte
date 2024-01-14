@@ -5,14 +5,6 @@ export async function handle({event,resolve }) {
     const authCookie = cookies.authCookie;
 
     // If accessing the root and the authCookie is not present, redirect to login.
-    if (event.path === '/' && !authCookie) {
-        return {
-            status: 302,
-            headers: {
-                'Location': '/login'
-            }
-        };
-    }
 
     // If trying to access login/register while already having an authCookie, redirect to home.
     if ((event.request.url.pathname === '/login' || event.request.url.pathname === '/register') && authCookie) {
