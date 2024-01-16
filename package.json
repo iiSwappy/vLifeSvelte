@@ -40,6 +40,7 @@
 	},
 	"type": "module",
 	"dependencies": {
+		"animate.css": "^4.1.1",
 		"animejs": "^3.2.2",
 		"axios": "^1.6.5",
 		"bits-ui": "^0.14.0",

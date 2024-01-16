@@ -1,6 +1,6 @@
 <div class="ml-0 lg:ml-64 pt-1 p-4 dark:bg-[#25252c] items-center h-auto min-h-screen">
     <div class="relative overflow-y-hidden shadow-md mt-1 sm:rounded-lg lg:rounded-b-xl">
-        <div class="pb-6 bg-white dark:bg-gray-900 rounded-t-xl ">
+        <div class="pb-6 bg-white dark:bg-[#131313] rounded-t-xl ">
             <label for="table-search" class="sr-only">Search</label>
             <div class="relative pt-5 ml-5 mx-auto mt-2 items-center text-center justify-center">
                 <div
@@ -37,7 +37,7 @@
                 </tr>
             </thead>
             <tbody>
-                {#each paginatedData as ticket (ticket.id)}
+                {#each $paginatedData as ticket (ticket.id)}
                     
                 
                 <tr on:click={() => selectTicket(ticket)}
@@ -114,10 +114,10 @@
             </tbody>
         </table>
         <nav
-        class="flex items-center justify-between h-full pt-4 mb-3 px-3"
+        class="flex items-center justify-between h-full py-4 px-3 dark:bg-[#131313]"
         aria-label="Table navigation"
     >
-        <div class="flex items-center">
+        <div class="flex items-center ">
             <!-- Wrap the text and button in a flex container -->
             <span class="text-sm font-normal text-gray-500 dark:text-gray-400">
                 Showing
@@ -174,18 +174,28 @@
     import 'animate.css';
     import moment from 'moment';
     import { writable, type Writable } from 'svelte/store';
-    import {setTicket, tickets, users} from 'stores';
-    const paginatedData: any = writable([]);
+    import {setTicket, tickets, users} from '$lib/stores';
+    const paginatedData = writable([]);
     const formatDate = (date: Date) => {return moment(date).startOf('hour').fromNow();};
 
-    $:{
-        let start = ($currentPage - 1) * $limit;
-        let end = $currentPage + $limit;
-        if ($searchBar === '') paginatedData.set($tickets.slice(start, end));
-        else {
-            $tickets.filter((u:any) => u.name.toLowerCase().includes($searchBar.toLowerCase()))
-        }
-    }
+
+
+$: {
+  let start = ($currentPage - 1) * $limit;
+  let end = start + $limit;
+
+  if ($searchBar === '') {
+    paginatedData.set($tickets.slice(start, end));
+  } else {
+    // Use filter to create a new array based on the search condition
+    const filteredTickets = $tickets.filter(
+      (u) => u.name.toLowerCase().includes($searchBar.toLowerCase())
+    );
+
+    // Update paginatedData with the filtered array
+    paginatedData.set(filteredTickets.slice(start, end));
+  }
+}
     const nextPage = () => {
     if ($currentPage < totalPages) {
         currentPage.update(n => n + 1);
@@ -203,7 +213,7 @@ const selectTicket = (ticket: App.TicketsType) => {
     const searchBar: Writable<string> = writable('');
         const currentPage: Writable<number> = writable(1);
     const limit: Writable<number> = writable(10);
-        let totalPages: number = Math.ceil($tickets.length/$limit);
+        const totalPages: number = Math.ceil($tickets.length/$limit);
         $: pages = Array.from({ length: totalPages }, (_, i) => i + 1);
 </script>
 <style>

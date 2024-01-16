@@ -1,6 +1,8 @@
 {
     "nuxt.isNuxtApp": false,
     "cSpell.words": [
-        "lastlogin"
+        "lastlogin",
+        "sendnotify",
+        "stateopen"
     ]
 }

@@ -69,7 +69,7 @@
 
 <div class="ml-0 lg:ml-64 pt-1 p-4 dark:bg-[#25252c] items-center h-auto min-h-screen">
 	<div class="relative overflow-y-hidden shadow-md mt-1 sm:rounded-lg lg:rounded-b-xl">
-		<div class="pb-6 bg-white dark:bg-gray-900 rounded-t-xl">
+		<div class="pb-6 bg-white dark:bg-[#131313] rounded-t-xl">
 			<label for="table-search" class="sr-only">Search</label>
 			<div class="relative pt-5 ml-5 mx-auto mt-2 items-center text-center justify-center">
 				<div
@@ -181,7 +181,7 @@
 			</tbody>
 		</table>
 		<nav
-			class="flex items-center justify-between h-full pt-4 mb-3 px-3"
+			class="flex items-center justify-between h-full py-4 px-3 dark:bg-[#131313]"
 			aria-label="Table navigation"
 		>
 			<div class="flex items-center">

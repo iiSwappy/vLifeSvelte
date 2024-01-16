@@ -76,6 +76,7 @@ export const load = (async ({ cookies }) => {
             console.log('Data available, rendering page...');
             return { userData, cacheData, usersData, loggedIn };
         }
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	} catch (error: any) {
 		console.error('Error in load function:', error);
         throw redirect(302, '/login');

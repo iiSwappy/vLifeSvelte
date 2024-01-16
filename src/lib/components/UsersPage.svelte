@@ -20,7 +20,7 @@
 			if (isAdmin()) {
 				paginatedData.set($users.slice(start, end));
 			} else {
-				paginatedData.set($users.filter((user) => user.bucket === $user.bucket).slice(start, end));
+				paginatedData.set($users.filter((user:any) => user.bucket === $user.bucket).slice(start, end));
 			}
 		} else {
 			if (isAdmin()) {
