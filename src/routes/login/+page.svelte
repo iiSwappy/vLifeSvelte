@@ -134,7 +134,7 @@
           style="padding-inline: 2rem !important;margin-inline: 1.5rem !important;box-shadow: #15DBE1 0px -30px 100px -30px !important">
 
           <form use:enhance method="post" action="?/login">
-            <h1 class="welcome text-white dark:text-white mb-6">Welcome , player!</h1>
+            <h1 class="welcome text-white dark:text-white mb-6">Welcomes, player!</h1>
             <div class="mb-6 px-20 ">
               <label for="username"
                 class="block mb-2 text-sm justify-start text-left font-medium text-white dark:text-white">Your
