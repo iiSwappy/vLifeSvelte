@@ -7,6 +7,7 @@ export const load = (async ({ cookies }) => {
 	let userData: App.UserType | null = null;
     let cacheData: App.UserType[] | null = null;
     let usersData: App.UserType[] | null = null;
+	let platformData: App.PlatformUserType[] | null = null;
     let loggedIn: boolean = false;
 	try {
 		if (!authCookie) {
@@ -28,6 +29,7 @@ export const load = (async ({ cookies }) => {
 			method: 'get',
 			url: '/GetAllUsers'
 		})
+		const platformUsers = await useApi(authCookie).api({method:'get',url: '/GetPlatformUsers'})
 		if (user.data) {
 			try {
 				user.data.badges = JSON.parse(user.data.badges);
@@ -52,6 +54,9 @@ export const load = (async ({ cookies }) => {
 			userData = details;
 			loggedIn = true;
 		}
+		if (platformUsers.data) {
+			platformData = platformUsers.data;
+		}
 		if (users.data) {
 			const array = [];
 				for (let i = 0; i < users.data.length; i++) {
@@ -74,7 +79,7 @@ export const load = (async ({ cookies }) => {
             throw redirect(302, '/login');
         } else {
             console.log('Data available, rendering page...');
-            return { userData, cacheData, usersData, loggedIn };
+            return { userData, cacheData, usersData, loggedIn,platformData };
         }
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	} catch (error: any) {

@@ -11,7 +11,7 @@
 		setCachedData,
 		setIsLoggedIn,
 		setUser,
-		setUsers,
+		setUsers,setPlatformUsers,
 	} from 'stores';
 	import { onMount } from 'svelte';
 	import type { PageData } from './$types';
@@ -21,6 +21,7 @@
 		if (data.userData) {
 			setUser(data.userData);
 			setUsers(data.usersData);
+			setPlatformUsers(data.platformData);
 			setCachedData(data.cacheData);
 			setIsLoggedIn(data.isLoggedIn);
 			loading.set(false);

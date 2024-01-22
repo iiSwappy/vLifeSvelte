@@ -259,6 +259,7 @@ declare global {
 			userid: number;
 			lastlogin: string;
 			totalTime: number;
+			userId: number;
 		}
 		export type ErrorBagType = {
 			password: string | null;

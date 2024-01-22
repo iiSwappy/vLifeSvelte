@@ -32,7 +32,8 @@ export const userStore  = createUserStore();
 export const news: Writable<string> = writable("Cacat pula")
 export const notifications: Writable<any> = writable([]);
 export const tickets : Writable<App.TicketsType[]> = writable([]);
-export const ranks = writable([    { name: "administrator", color: "red-700" },
+export const ranks = writable([{ name: "visualist", color: "purple-700" },{ name: "admin", color: "red-700" },{name: "user", color: "gray-600"}]);
+export const roles = writable([{ name: "administrator", color: "red-700" },
 { name: "moderator", color: "green-600" },
 { name: "vip", color: "yellow-500" },
 { name: "user", color: "gray-600" },]);
@@ -285,7 +286,22 @@ export const deleteTicket = (id:number, cookie:string) => {
 export const setPlatformUsers = (newUsers: App.PlatformUserType[]) => {
     platformUsers.set(newUsers);
 }
-export const setRankPlatformUser = (newRank: string, id: number, cookie:string): Promise<void> => {
+export const setRankUser = (newRole: string,id:number,cookie:string):Promise<void> => {
+    const userData = get(users).find((x: App.FivemUser) => x.id === id);
+    if (userData) {
+        user.update((currentUsers: App.UserType) => {
+            currentUsers.role = newRole;
+            return currentUsers;
+        });
+        return useApi(cookie).api({
+            url: `/UpdateUser/${id}`,
+            method: 'put',
+            data: {role: newRole},
+        })
+    }
+    return Promise.reject(new Error('User not found'));
+}
+export const setRoleUser = (newRank: string, id: number, cookie:string): Promise<void> => {
     const userData = get(platformUsers).find((x: App.PlatformUserType) => x.userid === id);
     if (userData) {
         user.update((currentUsers: App.UserType) => {
@@ -299,7 +315,7 @@ export const setRankPlatformUser = (newRank: string, id: number, cookie:string):
 
         })
     }
-        return Promise.reject(new Error('User not found'));
+    return Promise.reject(new Error('User not found'));
 }
 
 export const setIsLoggedIn = (isLoggedIn: boolean) => {
