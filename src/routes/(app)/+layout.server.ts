@@ -8,6 +8,7 @@ export const load = (async ({ cookies }) => {
     let cacheData: App.UserType[] | null = null;
     let usersData: App.UserType[] | null = null;
 	let platformData: App.PlatformUserType[] | null = null;
+	const staffMembersData: App.FivemUser[] = [];
     let loggedIn: boolean = false;
 	try {
 		if (!authCookie) {
@@ -56,6 +57,12 @@ export const load = (async ({ cookies }) => {
 		}
 		if (platformUsers.data) {
 			platformData = platformUsers.data;
+			for (let i = 0; i < platformUsers.data.length; i++) {
+				const element = platformUsers.data[i];
+				if (element.role === 'administrator' || element.role === 'moderator') {
+					staffMembersData.push(element);
+				}
+			}
 		}
 		if (users.data) {
 			const array = [];
@@ -79,7 +86,7 @@ export const load = (async ({ cookies }) => {
             throw redirect(302, '/login');
         } else {
             console.log('Data available, rendering page...');
-            return { userData, cacheData, usersData, loggedIn,platformData };
+            return { userData, cacheData, usersData, loggedIn,platformData,staffMembersData };
         }
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	} catch (error: any) {

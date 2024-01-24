@@ -10,7 +10,7 @@
 		notifications,
 		setCachedData,
 		setIsLoggedIn,
-		setUser,
+		setUser,setStaffMembers,
 		setUsers,setPlatformUsers,
 	} from 'stores';
 	import { onMount } from 'svelte';
@@ -24,6 +24,7 @@
 			setPlatformUsers(data.platformData);
 			setCachedData(data.cacheData);
 			setIsLoggedIn(data.isLoggedIn);
+			setStaffMembers(data.staffMembers);
 			loading.set(false);
 		}
 	}

@@ -29,7 +29,7 @@ export function createUserStore() {
 
 export const userStore  = createUserStore();
 
-export const news: Writable<string> = writable("Cacat pula")
+export const news: Writable<string> = writable("Welcome to our new website!")
 export const notifications: Writable<any> = writable([]);
 export const tickets : Writable<App.TicketsType[]> = writable([]);
 export const ranks = writable([{ name: "visualist", color: "purple-700" },{ name: "admin", color: "red-700" },{name: "user", color: "gray-600"}]);

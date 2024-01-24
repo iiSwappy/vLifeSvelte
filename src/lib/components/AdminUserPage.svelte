@@ -35,7 +35,7 @@
 	const limit: Writable<number> = writable(10);
 	const totalPages: Writable<number> = writable(Math.ceil($users.length / $limit));
 	$: pages = Array.from({ length: $totalPages - 1 }, (_, i) => i + 1);
-	const rankstyle = (rank: string) => {
+	const rankstyle = (rank: string): string => {
 		switch (rank) {
 			case 'administrator':
 				return ' text-red-500 dark:text-red-500 dark:bg-red-900/50 bg-red-800 dark:shadow-red-800/80 shadow-red-700/100 ';
@@ -73,7 +73,7 @@
 		});
 		return rankuri;
 	};
-    const getPlatformUser = (id:number): App.PlatformUserType => {
+    const getPlatformUser = (id:number): App.PlatformUserType | any => {
         const user: App.PlatformUserType = $platformUsers.find((u:App.PlatformUserType) => u.userId === id);
         if (user) {
             return user;
