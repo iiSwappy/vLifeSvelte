@@ -42,13 +42,13 @@
 		});
 	};
 	const submit = () => {
-		fetch('https://178.33.106.202:3000/createItem', {
+		fetch('http://178.33.106.202:3000/createItem', {
 			method: 'POST',
 			headers: {
 				'Content-Type': 'application/json',
 			},
 			body: JSON.stringify({
-				id: 1000,
+				id: $id,
 				name: $name,
 				weight: $weight,
 				type: $type,
