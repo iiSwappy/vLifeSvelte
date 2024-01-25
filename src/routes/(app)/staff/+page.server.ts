@@ -52,6 +52,7 @@ export const load = (async ({cookies}) => {
     }
     if (users.data) {
         const usersData2: App.FivemUser[] = users.data;
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         usersData2.forEach((user:any) => {
             try {
                 user.badges = JSON.parse(user.badges);

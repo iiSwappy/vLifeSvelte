@@ -1,5 +1,5 @@
 <script lang="ts">
-    import {users,news,uptime,onlinelast7days,averagePlaytime,usersOnline, timeline, setCachedData, setIsLoggedIn, setUsers, setUser } from "stores"
+    import {users,news,uptime,onlinelast7days,avgqueue,setLast7Days,averagePlaytime,usersOnline, timeline, setCachedData, setIsLoggedIn, setUsers, setUser } from "stores"
 	import type { PageData } from "./$types";
     import { onMount } from "svelte";
     import { writable, type Writable } from "svelte/store";
@@ -9,6 +9,7 @@
     $: {
         setUser(data.userData)
         setUsers(data.usersData)
+        setLast7Days(data.online7days)
         setCachedData(data.cacheData)
         setIsLoggedIn(data.isLoggedIn)
     }
@@ -52,7 +53,7 @@
                     </div>
                 </div>
                 <div class="col-span-2 h-full pt-5 justify-start text-left items-center">
-                    <span class="text-green-500 dark:text-green-500 font-semibold font-inter text-3xl">{ $uptime }%</span>
+                    <span class="text-green-500 dark:text-green-500 font-semibold font-inter text-3xl">{ $uptime.toFixed(2) }%</span>
                 </div>
                 <div class="col-span-2 h-full pt-2 justify-start text-left items-center">
                     <span class="text-black dark:text-white font-semibold font-inter">Uptime</span>
@@ -82,7 +83,7 @@
                     </div>
                 </div>
                 <div class="col-span-2 h-full pt-5 justify-start text-left items-center">
-                    <span class="text-green-500 dark:text-green-500 font-semibold font-inter text-3xl">{ $uptime }%</span>
+                    <span class="text-green-500 dark:text-green-500 font-semibold font-inter text-3xl">{ $avgqueue }</span>
                 </div>
                 <div class="col-span-2 h-full pt-2 justify-start text-left items-center">
                     <span class="text-black dark:text-white font-semibold font-inter">Avg. queue time</span>
@@ -97,7 +98,7 @@
                     </div>
                 </div>
                 <div class="col-span-2 h-full pt-5 justify-start text-left items-center">
-                    <span class="text-green-500 dark:text-green-500 font-semibold font-inter text-3xl">{ $usersOnline.length > 0 ? $usersOnline.length : 0 }</span>
+                    <span class="text-green-500 dark:text-green-500 font-semibold font-inter text-3xl">{ $usersOnline }</span>
                 </div>
                 <div class="col-span-2 h-full pt-2 justify-start text-left items-center">
                     <span class="text-black dark:text-white font-semibold font-inter">Online players</span>

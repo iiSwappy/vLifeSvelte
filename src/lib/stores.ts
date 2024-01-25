@@ -153,6 +153,9 @@ export async function createAnnouncement(formData: App.AnnouncementType) {
         }
     })
 }
+export const setLast7Days = (newLast7Days: number) => {
+    onlinelast7days.set(newLast7Days);
+}
 export const setCachedData = (data:App.CacheDataType) => {
     uptimeFormat.set(data.uptime);
     usersOnline.set(data.usersOnline);
@@ -160,6 +163,7 @@ export const setCachedData = (data:App.CacheDataType) => {
     const avgTime = get(users).reduce((a,b)=> a+b.totalTime, 0)/ get(users).length / 3600;
     averagePlaytime.set(avgTime);
 }
+export const avgqueue = writable(0);
 export const sendnotify = (notificare: App.NotificationType) => {
     const notificationsLength = get(notifications).length;
     if (notificationsLength === 0) {

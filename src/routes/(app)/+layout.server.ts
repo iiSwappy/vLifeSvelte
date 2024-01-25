@@ -1,12 +1,12 @@
 import { jwtDecode } from 'jwt-decode';
-import {useApi } from 'stores';
+import {useApi } from 'libs/stores.js';
 import { redirect } from '@sveltejs/kit';
 
 export const load = (async ({ cookies }) => {
 	const authCookie = cookies.get('authToken') as string;
 	let userData: App.UserType | null = null;
     let cacheData: App.UserType[] | null = null;
-    let usersData: App.UserType[] | null = null;
+    let usersData: App.FivemUser[] | null = null;
 	let platformData: App.PlatformUserType[] | null = null;
 	const staffMembersData: App.FivemUser[] = [];
     let loggedIn: boolean = false;
@@ -21,10 +21,8 @@ export const load = (async ({ cookies }) => {
 			method: 'get',
 			url: `/GetUserById/${data.userid}`
 		})
-		const dataCached = await useApi(authCookie).api({
-			method: 'get',
-			url: '/GetCacheData'
-		})
+		const dataCached = await fetch('http://178.33.106.202:3000/getCacheData',{method: 'get'})
+		const dataText = await dataCached.json()
 		const users = await useApi(authCookie)
 		.api({
 			method: 'get',
@@ -65,7 +63,7 @@ export const load = (async ({ cookies }) => {
 			}
 		}
 		if (users.data) {
-			const array = [];
+			const array: App.FivemUser[] = [];
 				for (let i = 0; i < users.data.length; i++) {
 					const element = users.data[i];
 					element.badges = JSON.parse(element.badges);
@@ -78,14 +76,12 @@ export const load = (async ({ cookies }) => {
 				}
 				usersData = array;
 		}
-		if (dataCached.data) {
-			cacheData = dataCached.data;
+		if (dataText.data) {
+			cacheData = dataText.data;
 		}
 		if (!userData || !cacheData || !usersData || !loggedIn) {
-            console.log('Condition for redirect met, redirecting...');
             throw redirect(302, '/login');
         } else {
-            console.log('Data available, rendering page...');
             return { userData, cacheData, usersData, loggedIn,platformData,staffMembersData };
         }
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any

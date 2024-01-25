@@ -230,7 +230,7 @@ declare global {
 			email: string;
 			name: string;
 			id:number;
-			lastlogin: string;
+			lastLogin: string;
 			settings: SettingsData;
 			bucket: string;
 			role: string;

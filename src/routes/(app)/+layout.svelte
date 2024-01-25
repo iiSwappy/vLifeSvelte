@@ -12,7 +12,7 @@
 		setIsLoggedIn,
 		setUser,setStaffMembers,
 		setUsers,setPlatformUsers,
-	} from 'stores';
+	} from 'libs/stores';
 	import { onMount } from 'svelte';
 	import type { PageData } from './$types';
 	import { writable, type Writable } from 'svelte/store';

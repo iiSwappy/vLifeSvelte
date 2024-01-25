@@ -13,7 +13,7 @@
     let usable: Writable<boolean> = writable(false);
     let misc: Writable<object> = writable({});
 	let key: Writable<string> = writable('');
-	let value: Writable<string | number> = writable(null);
+	let value: Writable<string | number | null> = writable(null);
 	let valuetype: Writable<string> = writable('');
 	const clear = () => {
 		id.set('');
