@@ -180,7 +180,7 @@
 								scope="row"
 								class="items-center justify-center px-2 py-3 text-center font-medium text-gray-900 dark:text-white"
 							>
-								<img src={findUserImage(user)} class="ml-6 h-10 w-10" alt="" />
+								<img src={findUserImage(user) || 'https://i.imgur.com/sggpTpc.png'} class="ml-6 h-10 w-10" alt="" />
 							</th>
 							<td class="items-center justify-center px-6 py-4 text-center">
 								<span class="font-inter text-cyan-400">{user.name}</span>
@@ -229,6 +229,7 @@
 												class="justify-center text-center text-sm text-gray-700 bg-gray-800 dark:text-gray-200"
 											>
 												{#each $ranks as rankdata (rankdata.name)}
+												{#if rankdata.name}
 													<li class="mx-auto group py-2 justify-center text-center transition-all duration-300 rounded-lg hover:bg-gray-700/90">
 														<button
 															on:click={() => setUserRank(rankdata.name, user)}
@@ -244,6 +245,7 @@
 															<span>{firstLetteruppercase(rankdata.name)}</span>
 														</button>
 													</li>
+												{/if}
 												{/each}
 											</ul>
 										</div>
@@ -255,6 +257,7 @@
                             <td class="w-56 items-center justify-center px-6 py-4 text-center">
 								<div class="flex items-center justify-center text-center">
 									<div class=" transition-all duration-300 hover:scale-110">
+										{#if getPlatformUser(user.id).role}
 										<span
 											class={rankstyle(getPlatformUser(user.id).role) +
 												'font-inter transform cursor-pointer rounded px-1 py-0.5 text-sm font-medium shadow-lg transition-transform duration-300 group-hover:scale-110 lg:px-2.5 lg:text-sm'}
@@ -263,8 +266,10 @@
 												<i class="fa-regular fa-triangle mr-2"></i>
 											{/if}{firstLetteruppercase(getPlatformUser(user.id).role)}
 										</span>
+										{/if}
 									</div>
 									<div class="w-10 ">
+										{#if getPlatformUser(user.id).role}
 										<DropdownMenu.Root>
 											<!-- <UDropdown ui={'width:'+'w-auto px-2 mx-auto justify-center text-center'} items={rankuri()} :popper="{ 'placement:'+ 'bottom-start' }" class="w-20"> -->
 											<DropdownMenu.Trigger asChild let:builder>
@@ -285,6 +290,8 @@
 												class="justify-center text-center text-sm text-gray-700 bg-gray-800 dark:text-gray-200"
 											>
 												{#each $roles as role (role.name)}
+												{role.name}
+												{#if role.name}
 													<li class="mx-auto group py-2 justify-center text-center transition-all duration-300 rounded-lg hover:bg-gray-700/90">
 														<button
 															on:click={() => setUserRole(role.name, user)}
@@ -300,14 +307,18 @@
 																: '' +
 																	'mx-2 block w-40 cursor-pointer justify-center rounded-lg px-4 py-2 text-left ')}
 														>
+														{#if role.name !== ''}
 															<span>{firstLetteruppercase(role.name)}</span>
+														{/if}
 														</button>
 													</li>
+												{/if}
 												{/each}
 											</ul>
 										</div>
 											</DropdownMenu.Content>
 										</DropdownMenu.Root>
+										{/if}
 
 										
 									</div>
