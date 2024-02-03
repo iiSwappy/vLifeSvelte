@@ -225,7 +225,28 @@ declare global {
 			username: string;
 			password: string;
 		}
-		
+		export type VehicleQueryType = {
+			data: VehicleType;
+		}
+		export type VehicleType = {
+			id:number,
+			vehicle: string,
+			plate: string,
+			name: string,
+			coords: string,
+			rarity: number,
+			modifications: string,
+			charid: number,
+			stash: string,
+			trunk: string,
+			parking: string,
+			rent: number,
+			impounded:number,
+			deformation:string,
+			mileage:number,
+			history: string,
+			lastpaid: string,
+		}
 		export type UserType = {
 			email: string;
 			name: string;

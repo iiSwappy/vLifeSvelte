@@ -1,17 +1,19 @@
 import { jwtDecode } from 'jwt-decode';
-import {getPlatformUsers, getPlatformUsers2, useApi } from '../../../lib/stores';
+import {useApi } from '../../../lib/stores';
 
 export const load = (async ({ cookies }) => {
 	const authCookie = cookies.get('authToken') as string;
 	let userData: App.UserType | null = null;
     let usersData: App.UserType[] | null = null;
     let platformUsersData: App.UserType[] | null = null;
+	let vehiclesData: App.VehicleType[] | null = null;
 	try {
 		const data = jwtDecode(authCookie) as App.CookieType;
 		const user = await useApi(authCookie).api({
 			method: 'get',
 			url: `/GetUserById/${data.userid}`
 		})
+		const vehiclesArray: App.VehicleType[] = [];
 		const users = await useApi(authCookie)
 		.api({
 			method: 'get',
@@ -22,6 +24,27 @@ export const load = (async ({ cookies }) => {
             method: "get",
             url: `/GetPlatformUsers`,
 		})
+		const characters = await useApi(authCookie).api({
+			method: 'get',
+			url: `/GetCharactersByUserId/${user.data.id}`
+		})
+		if (characters.data.length > 1) {
+			for (let i = 0; i < characters.data.length; i++) {
+				const element = characters.data[i];
+				const vehicles = await useApi(authCookie).api({
+					method: 'get',
+					url: `/GetVehicleByCharId/${element.id}`
+				})
+				vehiclesData!.push(vehicles.data)
+			}
+		} else {
+			const vehicles: App.VehicleQueryType = await useApi(authCookie).api({
+				method: 'get',
+				url: `/GetVehicleByCharId/${characters.data.id}`
+			})
+			vehiclesArray!.push(vehicles.data)
+		}
+		vehiclesData = vehiclesArray;
         if (platformUsers.data) {
             platformUsersData = platformUsers.data;
         }
@@ -36,7 +59,7 @@ export const load = (async ({ cookies }) => {
 					}
 				}
 			} catch (error) {
-				console.log(error,'tests');
+				console.log(error);
 				return false;
 			}
 			const details: App.UserType = {
@@ -65,8 +88,8 @@ export const load = (async ({ cookies }) => {
 				usersData = array;
 		}
 	} catch (error) {
-		console.log(error,'tests');
+		console.log(error);
 		return false;
 	}
-	return {userData,usersData,platformUsersData};
+	return {userData,usersData,platformUsersData,vehiclesData};
 });

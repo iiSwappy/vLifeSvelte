@@ -66,6 +66,7 @@ export const authenticated: Writable<boolean> = writable(false);
 export const graphDays = writable([]);
 export const character: Writable<App.CharacterDataType> = writable();
 export const bankHistory: Writable<App.BankData[]> = writable([]);
+export const vehiclesData: Writable<App.VehicleType[]> = writable([]);
 export const user: Writable<App.UserType> = writable();
 export const timeline = writable([
     {
@@ -85,7 +86,9 @@ export const useCookie = (name: string): any => {
     const parts = value.split(`; ${name}=`);
     if (parts.length === 2) return parts.pop()!.split(';').shift();
 };
-
+export const setVehiclesData = (newVehicles: []) => {
+    vehiclesData.set(newVehicles);
+}
 export async function setCookie(name:string, value:string, days:number) {
     let expires = "";
     if (days) {

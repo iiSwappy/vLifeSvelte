@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { get, writable, type Writable } from 'svelte/store';
+	import { writable, type Writable } from 'svelte/store';
     import type { PageData } from './$types';
 	import axios from 'axios';
     import ChartPage from 'components/ChartPage.svelte';
-	import { bankHistory, character, platformUsers, setPlatformUsers, setUser, setUsers, user,users } from 'libs/stores.js';
+	import { bankHistory, character, platformUsers, setPlatformUsers, setUser, setUsers, setVehiclesData, user,users } from 'libs/stores.js';
     
     export let data: PageData;
 
@@ -12,6 +12,7 @@
         setUsers(data.usersData!)
         setPlatformUsers(data.platformData!)
         // platformUsers.set(data.platformUsersData)
+        setVehiclesData(data.vehiclesData!)
     }
     $: findRole = (() => {
     const find = $platformUsers.find(u => u.userid === $user.id);

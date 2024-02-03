@@ -14,6 +14,20 @@ const config = {
 			}
 		},
 		extend: {
+			keyframes: {
+				wiggle: {
+				  '0%, 100%': { transform: 'rotate(-10deg)' },
+				  '50%': { transform: 'rotate(10deg)' }
+				},
+				status: {
+				  '75%': { opacity: 1 },
+				  '100%': { opacity: 0.5,transform: 'scale(1.1)'}
+				}
+			  },
+			  animation: {
+				wiggle: 'wiggle 0.5s ease-in-out infinite',
+				status: 'status 1s ease-in-out infinite'
+			  },
 			colors: {
 				border: "hsl(var(--border) / <alpha-value>)",
 				input: "hsl(var(--input) / <alpha-value>)",
